@@ -3,6 +3,14 @@
 
 const CONFIG_URL_KEY = 'https://script.google.com/macros/s/AKfycbwKW0IyjkUUVOj_UzQMhhZOeBTP9h9aPSsEoFHt3AB8VlXvjObtuDIg67rRRQEvhpd0CA/exec';
 
+// 1. Defina a URL na variável desejada
+//const minhaUrl = "https://exemplo.com.br";
+
+// 2. Aguarda o carregamento da página para salvar automaticamente
+window.addEventListener("DOMContentLoaded", () => {
+  localStorage.setItem("urlSalva", CONFIG_URL_KEY);
+});
+
 const DEFAULT_SETTINGS = {
   brandName: 'Sua Marca',
   cnpj: '00.000.000/0001-00',
