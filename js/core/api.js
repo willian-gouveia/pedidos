@@ -1,7 +1,7 @@
 // js/core/api.js - Camada de Persistência Isolada (Google Apps Script / Google Sheets)
 // Busca e grava dados exclusivamente via appsScriptUrl configurada em Settings, sem expor dados no GitHub.
 
-const CONFIG_URL_KEY = 'https://script.google.com/macros/s/AKfycbxvrzazRTsUNnIpB3gLHNQUSb5bp4DoRGRZWxdGwfCTMjk1vm3yUAi_OHrvQQJ-h_QGCQ/exec';
+const CONFIG_URL_KEY = 'https://script.google.com/macros/s/AKfycbwKW0IyjkUUVOj_UzQMhhZOeBTP9h9aPSsEoFHt3AB8VlXvjObtuDIg67rRRQEvhpd0CA/exec';
 
 const DEFAULT_SETTINGS = {
   brandName: 'Sua Marca',
