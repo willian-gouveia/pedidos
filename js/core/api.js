@@ -58,7 +58,7 @@ export function setAppsScriptUrl(url) {
 
 export function isApiConfigured() {
   const url = getAppsScriptUrl();
-  return Boolean(url && url.startsWith('https://script.google.com/'));
+  return Boolean(url && url.startsWith('https://script.google.com/macros/s/AKfycbxvrzazRTsUNnIpB3gLHNQUSb5bp4DoRGRZWxdGwfCTMjk1vm3yUAi_OHrvQQJ-h_QGCQ/exec'));
 }
 
 async function requestGas(action, sheet, payload = null) {
