@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações do Sistema - Settings</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="manage.html" class="btn btn-secondary btn-sm">Painel Gestão</a>
+      <a href="admin.html" class="btn btn-primary btn-sm">Terminal PDV</a>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+
+    <!-- URL Google Apps Script -->
+    <section class="glass-elevated mb-2" style="padding:20px;">
+      <h2 class="text-accent mb-1" style="font-size:1.1rem;">1. Integração Google Sheets (Google Apps Script URL)</h2>
+      <p class="text-muted mb-2" style="font-size:0.85rem;">
+        Cole a URL do Web App publicado no Google Apps Script. Sem esta URL, nenhuma leitura ou gravação externa ocorre.
+      </p>
+      <div class="flex gap-1" style="flex-wrap:wrap;">
+        <input type="url" id="cfg-apps-script-url" class="form-control" style="flex:1;min-width:260px;" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button type="button" id="btn-save-url" class="btn btn-primary">Salvar URL</button>
+      </div>
+    </section>
+
+    <!-- Dados da Empresa, Taxas e Motivos de Devolução -->
+    <form id="form-settings" class="glass" style="padding:20px;">
+      <h2 class="text-accent mb-2" style="font-size:1.1rem;">2. Dados da Empresa, Acesso Admin & Taxas</h2>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>Nome da Marca ("Sua Marca")</label>
+          <input type="text" id="cfg-brand-name" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>CNPJ</label>
+          <input type="text" id="cfg-cnpj" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Telefone WhatsApp (com DDI/DDD)</label>
+          <input type="text" id="cfg-phone" class="form-control" placeholder="5511999999999" />
+        </div>
+        <div class="form-group">
+          <label>E-mail Comercial</label>
+          <input type="email" id="cfg-email" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Chave PIX</label>
+          <input type="text" id="cfg-pix" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Conta Gmail do Administrador</label>
+          <input type="email" id="cfg-admin-gmail" class="form-control" placeholder="admin@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label>Nova Senha Admin (opcional)</label>
+          <input type="password" id="cfg-admin-password" class="form-control" placeholder="Deixe vazio para manter" />
+        </div>
+      </div>
+
+      <h3 class="mt-2 mb-1" style="font-size:1rem;">Taxas por Forma de Pagamento (Fórmula: PreçoFinal = Valor ÷ (1 - Taxa))</h3>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>Taxa PIX (%)</label>
+          <input type="number" step="0.01" id="cfg-tax-pix" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Taxa Débito (Ref: 0,75%–2%)</label>
+          <input type="number" step="0.01" id="cfg-tax-debit" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Taxa Crédito à Vista (Ref: 1,5%–5%)</label>
+          <input type="number" step="0.01" id="cfg-tax-credit-spot" class="form-control" />
+        </div>
+      </div>
+
+      <label class="mb-1" style="display:block;font-size:0.85rem;font-weight:600;color:var(--text-secondary);">Taxas Crédito Parcelado (1x a 12x):</label>
+      <div id="installments-rates-grid" class="grid-3 mb-2"></div>
+
+      <div class="form-group">
+        <label>Motivos Pré-definidos para Devolução (1 por linha)</label>
+        <textarea id="cfg-return-reasons" class="form-control" rows="4"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">💾 Salvar Configurações na Planilha</button>
+    </form>
+
+    <!-- Versão Permanente -->
+    <section class="glass-elevated mt-2" style="padding:20px;">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-accent" style="font-size:1.1rem;">3. Licença de Uso Permanente (Após 15 dias)</h2>
+        <span id="license-status-badge" class="badge badge-accent">Modo Avaliação (15 dias)</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p class="text-muted mb-1" style="font-size:0.85rem;">Gerador Administrativo de Chave Permanente:</p>
+          <div class="flex gap-1">
+            <button type="button" id="btn-generate-perm-code" class="btn btn-secondary">🔑 Gerar Código</button>
+            <input type="text" id="generated-perm-code" class="form-control" readonly placeholder="Código gerado aparecerá aqui" />
+          </div>
+        </div>
+        <div>
+          <p class="text-muted mb-1" style="font-size:0.85rem;">Registrar Código na Planilha Google Sheets:</p>
+          <div class="flex gap-1">
+            <input type="text" id="perm-code-input" class="form-control" placeholder="PERM-XXXX-XXXX-XXXX" />
+            <button type="button" id="btn-activate-perm-code" class="btn btn-success">Ativar Permanente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/settings.js"></script>
+</body>
+</html>

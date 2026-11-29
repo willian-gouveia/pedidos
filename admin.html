@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Checkout / Carrinho - PDV</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="admin-static-body">
+  <header class="app-header glass admin-header-compact">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="seller-status-badge" class="badge badge-accent">Vendedor: Aguardando</span>
+      <button id="btn-close-seller-session" class="btn btn-warning btn-sm">Fechar Sessão</button>
+      <a href="manage.html" class="btn btn-secondary btn-sm">Gestão</a>
+      <a href="settings.html" class="btn btn-secondary btn-sm">Settings</a>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+      <button id="btn-admin-logout" class="btn btn-danger btn-sm">Sair</button>
+    </div>
+  </header>
+
+  <div class="admin-subbar">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+    <div id="unconfigured-banner" class="offline-banner hidden">
+      <span>⚠️ Apps Script não configurado.</span>
+      <a href="settings.html" class="btn btn-primary btn-sm">Configurar URL</a>
+    </div>
+  </div>
+
+  <!-- Única div com barra de rolagem em Y -->
+  <div class="pos-workspace-scroll">
+    <div class="pos-grid">
+      <!-- Vitrine de Produtos -->
+      <section class="pos-products-panel glass">
+        <div class="flex items-center justify-between gap-1">
+          <h2 style="font-size:1.1rem;">Vitrine & Leitor Óptico QR</h2>
+          <span class="text-muted" style="font-size:0.8rem;">Clique no QR Code para escanear</span>
+        </div>
+        <div class="mt-1">
+          <input type="search" id="pos-search-input" class="form-control" placeholder="Buscar ou bipar código / nome (Enter adiciona)..." />
+        </div>
+        <div id="pos-product-list" class="pos-product-list"></div>
+      </section>
+
+      <!-- Painel de Checkout / Carrinho (Acima dos produtos em celulares via media query max-width: 900px) -->
+      <section class="pos-checkout-panel glass-elevated">
+        <div class="flex items-center justify-between">
+          <h2 style="font-size:1.15rem;color:var(--accent-primary);">Carrinho / Checkout</h2>
+          <span class="badge badge-success">localStorage Ativo</span>
+        </div>
+
+        <div id="cart-items-list" class="cart-items-list"></div>
+
+        <div class="cart-summary-box">
+          <div class="summary-line">
+            <span class="text-muted">Subtotal:</span>
+            <span id="summary-subtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-line">
+            <span class="text-muted">Desconto:</span>
+            <span id="summary-discount" class="text-danger">- R$ 0,00</span>
+          </div>
+          <div class="summary-line summary-total">
+            <span>TOTAL:</span>
+            <span id="summary-total">R$ 0,00</span>
+          </div>
+
+          <div class="form-group mt-1">
+            <label for="discount-percent">Desconto (%)</label>
+            <input type="number" id="discount-percent" class="form-control" min="0" max="100" step="0.5" value="0" />
+          </div>
+
+          <button id="btn-open-payment" class="btn btn-primary btn-block mt-1">💳 Escolher Forma de Pagamento</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal Login Administrador Gmail -->
+  <div id="admin-login-modal" class="modal-backdrop">
+    <div class="modal-box glass-elevated">
+      <div class="modal-header">
+        <span class="modal-title">Acesso Restrito • Conta Gmail Admin</span>
+      </div>
+      <form id="form-admin-login">
+        <div class="form-group">
+          <label>E-mail Gmail do Administrador</label>
+          <input type="email" id="admin-email" class="form-control" placeholder="admin@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label>Senha Administrativa</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="Padrão inicial: admin123" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Autenticar no Terminal</button>
+        <div class="mt-2" style="text-align:center;">
+          <a href="index.html" class="text-muted" style="font-size:0.85rem;">← Voltar ao Catálogo Público</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Identificação Obrigatória do Vendedor -->
+  <div id="seller-modal" class="modal-backdrop">
+    <div class="modal-box glass-elevated">
+      <div class="modal-header">
+        <span class="modal-title">Abertura de Sessão do Vendedor</span>
+      </div>
+      <form id="form-seller-session">
+        <p class="text-muted mb-2" style="font-size:0.88rem;">
+          Informe o nome do vendedor responsável pelo caixa (mínimo 3 caracteres). A hora de abertura será registrada.
+        </p>
+        <div class="form-group">
+          <label>Nome do Vendedor *</label>
+          <input type="text" id="seller-name-input" class="form-control" minlength="3" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Iniciar Turno de Vendas</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Formas de Pagamento -->
+  <div id="payment-modal" class="modal-backdrop">
+    <div class="modal-box glass-elevated">
+      <div class="modal-header">
+        <span class="modal-title">Finalizar Pagamento</span>
+        <button id="close-payment-modal" class="toast-close">&times;</button>
+      </div>
+
+      <p class="text-muted" style="font-size:0.85rem;">Selecione explicitamente a forma de pagamento:</p>
+      <div class="payment-methods-grid">
+        <button type="button" class="pay-option-btn" data-method="DINHEIRO">💵 Dinheiro</button>
+        <button type="button" class="pay-option-btn" data-method="PIX">💠 PIX</button>
+        <button type="button" class="pay-option-btn" data-method="DEBITO">💳 Cartão Débito</button>
+        <button type="button" class="pay-option-btn" data-method="CREDITO">💳 Cartão Crédito</button>
+      </div>
+
+      <div id="cash-change-section" class="hidden mt-1">
+        <div class="form-group">
+          <label>Valor Recebido em Dinheiro (R$)</label>
+          <input type="number" step="0.01" id="cash-received" class="form-control" />
+        </div>
+        <div class="summary-line">
+          <span>Troco a devolver:</span>
+          <strong id="cash-change-display" class="text-success">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div id="installments-section" class="hidden mt-1">
+        <div class="form-group">
+          <label>Parcelamento Crédito</label>
+          <select id="credit-installments" class="form-control"></select>
+        </div>
+      </div>
+
+      <div class="cart-summary-box mt-2">
+        <div class="summary-line"><span>Valor Base:</span><span id="modal-base-amount">R$ 0,00</span></div>
+        <div class="summary-line"><span>Acréscimo Taxa:</span><span id="modal-fee-amount">R$ 0,00</span></div>
+        <div class="summary-line summary-total"><span>A PAGAR:</span><span id="modal-final-amount">R$ 0,00</span></div>
+      </div>
+
+      <button id="btn-confirm-sale" class="btn btn-success btn-block mt-2">✅ Confirmar e Emitir Cupom</button>
+    </div>
+  </div>
+
+  <!-- Modal Cupom Térmico 320px -->
+  <div id="receipt-modal" class="modal-backdrop">
+    <div class="receipt-overlay-content">
+      <div id="thermal-receipt-print" class="thermal-receipt"></div>
+      <div class="receipt-actions-320">
+        <button id="btn-print-receipt" class="btn btn-primary btn-block">🖨️ Print (320px)</button>
+        <button id="btn-close-receipt" class="btn btn-secondary btn-block">Fechar Comprovante</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/admin.js"></script>
+</body>
+</html>

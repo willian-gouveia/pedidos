@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD de Produtos - Gestão</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="manage.html" class="btn btn-secondary btn-sm">Painel Gestão</a>
+      <a href="admin.html" class="btn btn-primary btn-sm">Terminal PDV</a>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+
+    <div class="grid-2">
+      <section class="glass-elevated" style="padding:20px;">
+        <h2 id="form-product-title" class="text-accent mb-2" style="font-size:1.1rem;">Cadastrar Novo Produto</h2>
+        <form id="form-product">
+          <input type="hidden" id="prod-id" />
+          <div class="form-group">
+            <label>Código do Produto</label>
+            <input type="text" id="prod-codigo" class="form-control" placeholder="Ex: P001" />
+          </div>
+          <div class="form-group">
+            <label>Nome do Produto *</label>
+            <input type="text" id="prod-nome" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Preço Unitário (R$) *</label>
+            <input type="number" step="0.01" id="prod-preco" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>URL da Imagem (Opcional)</label>
+            <input type="text" id="prod-image-url" class="form-control" placeholder="https://... ou selecione arquivo abaixo" />
+          </div>
+          <div class="form-group">
+            <label>Ou Upload Local (Converte para Base64 Data URL)</label>
+            <input type="file" id="prod-image-file" class="form-control" accept="image/*" />
+          </div>
+          <div class="mb-2">
+            <img id="prod-image-preview" src="https://placehold.co/120x120/1e222d/F5C518?text=Preview" alt="Preview" style="width:90px;height:90px;border-radius:10px;object-fit:cover;border:1px solid var(--glass-border);" />
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="prod-ativo" checked /> Produto Ativo na Vitrine
+            </label>
+          </div>
+          <div class="flex gap-1">
+            <button type="submit" class="btn btn-primary">Salvar Produto</button>
+            <button type="button" id="btn-reset-product" class="btn btn-secondary">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="glass" style="padding:20px;">
+        <h2 class="mb-2" style="font-size:1.1rem;">Produtos Cadastrados</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Img</th>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/products.js"></script>
+</body>
+</html>

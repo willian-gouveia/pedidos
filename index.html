@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Digital vCard & Pedidos WhatsApp</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando data/hora...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div id="client-auth-area" class="flex items-center gap-1"></div>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+      <a href="admin.html" class="btn btn-secondary btn-sm">Área Admin</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+
+    <div id="unconfigured-banner" class="offline-banner hidden">
+      <span>⚠️ A URL do Google Apps Script ainda não foi configurada.</span>
+      <a href="settings.html" class="btn btn-primary btn-sm">Configurar Agora</a>
+    </div>
+
+    <section class="vcard-hero glass-elevated">
+      <div>
+        <span class="badge badge-accent">Cartão Digital • Pedidos Rápidos</span>
+        <h2 id="vcard-title" style="font-size:1.5rem;margin-top:8px;">Sua Marca</h2>
+        <div class="vcard-meta">
+          <span id="vcard-cnpj">CNPJ: -</span>
+          <span id="vcard-phone">WhatsApp: -</span>
+          <span id="vcard-email">E-mail: -</span>
+          <span id="vcard-pix">PIX: -</span>
+        </div>
+      </div>
+      <div>
+        <p class="text-muted" style="font-size:0.88rem;max-width:340px;">
+          Clique no <strong>QR Code</strong> ao lado do produto para simular a leitura óptica ou adicione itens para enviar seu pedido direto pelo WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <div class="catalog-toolbar">
+      <input type="search" id="catalog-search" class="form-control" placeholder="Buscar produto por código ou nome..." />
+    </div>
+
+    <section id="catalog-grid" class="catalog-grid"></section>
+  </main>
+
+  <!-- Barra Flutuante de Pedido WhatsApp -->
+  <div id="wa-floating-bar" class="wa-floating-bar glass-elevated hidden">
+    <div>
+      <div style="font-size:0.78rem;color:var(--accent-primary);font-weight:700;">CESTA DE PEDIDO WHATSAPP</div>
+      <div id="wa-basket-summary" style="font-weight:700;">0 itens</div>
+    </div>
+    <button id="btn-send-wa-basket" class="btn btn-whatsapp">📲 Finalizar Pedido no WhatsApp</button>
+  </div>
+
+  <!-- Modal Login / Cadastro Cliente -->
+  <div id="client-auth-modal" class="modal-backdrop">
+    <div class="modal-box glass-elevated">
+      <div class="modal-header">
+        <span class="modal-title">Identificação do Cliente</span>
+        <button id="close-auth-modal" class="toast-close">&times;</button>
+      </div>
+
+      <form id="form-client-login">
+        <p class="text-muted mb-2" style="font-size:0.88rem;">Entre com seu telefone cadastrado e senha para efetuar pedidos.</p>
+        <div class="form-group">
+          <label>Telefone (WhatsApp com DDD)</label>
+          <input type="tel" id="login-phone" class="form-control" placeholder="11999999999" required />
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="login-password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar para Pedir</button>
+        <p class="mt-2 text-muted" style="text-align:center;font-size:0.85rem;">
+          Ainda não tem cadastro? <a href="#" id="link-to-register" class="text-accent">Cadastre-se aqui</a>
+        </p>
+      </form>
+
+      <form id="form-client-register" class="hidden">
+        <div class="form-group">
+          <label>Nome Completo *</label>
+          <input type="text" id="reg-nome" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Chamar por (Apelido / Como prefere ser chamado) *</label>
+          <input type="text" id="reg-chamar-por" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Telefone (Único) *</label>
+          <input type="tel" id="reg-telefone" class="form-control" placeholder="11999999999" required />
+        </div>
+        <div class="form-group">
+          <label>Endereço Completo *</label>
+          <input type="text" id="reg-endereco" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Ponto de Referência *</label>
+          <input type="text" id="reg-referencia" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Senha *</label>
+          <input type="password" id="reg-senha" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Concluir Cadastro</button>
+        <p class="mt-2 text-muted" style="text-align:center;font-size:0.85rem;">
+          Já possui cadastro? <a href="#" id="link-to-login" class="text-accent">Fazer Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/index.js"></script>
+</body>
+</html>

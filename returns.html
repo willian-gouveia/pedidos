@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD de Devoluções Parciais - Gestão</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="manage.html" class="btn btn-secondary btn-sm">Painel Gestão</a>
+      <a href="admin.html" class="btn btn-primary btn-sm">Terminal PDV</a>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+
+    <div class="grid-2">
+      <section class="glass-elevated" style="padding:20px;">
+        <h2 class="text-accent mb-2" style="font-size:1.1rem;">Registrar Devolução Parcial</h2>
+        <form id="form-return">
+          <div class="form-group">
+            <label>1. Selecione a Venda *</label>
+            <select id="ret-sale-select" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label>2. Selecione o Item Vendido *</label>
+            <select id="ret-item-select" class="form-control" required></select>
+            <small id="ret-balance-hint" class="text-accent"></small>
+          </div>
+          <div class="form-group">
+            <label>3. Quantidade a Devolver (até o saldo não devolvido) *</label>
+            <input type="number" id="ret-qty" class="form-control" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>4. Motivo Pré-definido (Configurável em Settings) *</label>
+            <select id="ret-reason" class="form-control" required></select>
+          </div>
+          <button type="submit" class="btn btn-danger btn-block">Registrar Devolução e Abater Relatórios</button>
+        </form>
+      </section>
+
+      <section class="glass" style="padding:20px;">
+        <h2 class="mb-2" style="font-size:1.1rem;">Histórico de Devoluções</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Venda</th>
+                <th>Produto</th>
+                <th>Qtd. Dev.</th>
+                <th>Motivo</th>
+              </tr>
+            </thead>
+            <tbody id="returns-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/returns.js"></script>
+</body>
+</html>

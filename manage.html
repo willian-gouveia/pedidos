@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Gestão & Relatórios</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="admin.html" class="btn btn-primary btn-sm">Terminal PDV</a>
+      <a href="settings.html" class="btn btn-secondary btn-sm">Configurações</a>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+
+    <div id="unconfigured-banner" class="offline-banner hidden">
+      <span>⚠️ Configure a URL do Google Apps Script em Settings.</span>
+      <a href="settings.html" class="btn btn-primary btn-sm">Configurar</a>
+    </div>
+
+    <!-- Acesso às páginas CRUD independentes -->
+    <section class="grid-3 mb-2">
+      <a href="products.html" class="glass" style="padding:20px;text-decoration:none;color:inherit;">
+        <h3 class="text-accent">📦 CRUD de Produtos</h3>
+        <p class="text-muted mt-1" style="font-size:0.88rem;">Cadastrar, editar, ativar/desativar e gerenciar imagens.</p>
+      </a>
+      <a href="clients.html" class="glass" style="padding:20px;text-decoration:none;color:inherit;">
+        <h3 class="text-accent">👥 CRUD de Clientes</h3>
+        <p class="text-muted mt-1" style="font-size:0.88rem;">Gerenciar base de clientes cadastrados e telefones.</p>
+      </a>
+      <a href="returns.html" class="glass" style="padding:20px;text-decoration:none;color:inherit;">
+        <h3 class="text-accent">↩️ CRUD de Devoluções</h3>
+        <p class="text-muted mt-1" style="font-size:0.88rem;">Registrar devoluções parciais por motivo pré-definido.</p>
+      </a>
+    </section>
+
+    <!-- Relatórios e Etiquetas A4 -->
+    <section class="glass-elevated mb-2" style="padding:20px;">
+      <h2 class="text-accent mb-2" style="font-size:1.15rem;">Relatórios Financeiros & Etiquetas QR Code</h2>
+      <div class="flex gap-1" style="flex-wrap:wrap;">
+        <button id="btn-pdf-daily" class="btn btn-primary">📄 PDF Vendas Diário</button>
+        <button id="btn-pdf-monthly" class="btn btn-primary">📄 PDF Vendas Mensal</button>
+        <button id="btn-csv-monthly" class="btn btn-secondary">📊 Exportar CSV Mensal</button>
+        <button id="btn-pdf-labels" class="btn btn-success">🏷️ Etiquetas PDF A4 (3x4 QR)</button>
+      </div>
+
+      <div class="flex items-center gap-1 mt-2" style="flex-wrap:wrap;">
+        <input type="date" id="report-date-start" class="form-control" style="max-width:180px;" />
+        <span>até</span>
+        <input type="date" id="report-date-end" class="form-control" style="max-width:180px;" />
+        <button id="btn-pdf-period" class="btn btn-secondary">📅 Gerar PDF por Período</button>
+      </div>
+    </section>
+
+    <!-- Controle rápido de produtos (Ativar/Desativar antes de Editar e Deletar) -->
+    <section class="glass" style="padding:20px;">
+      <div class="flex items-center justify-between mb-2">
+        <h2 style="font-size:1.1rem;">Controle Rápido de Produtos</h2>
+        <a href="products.html" class="btn btn-primary btn-sm">+ Novo Produto</a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Produto</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="manage-products-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/manage.js"></script>
+</body>
+</html>

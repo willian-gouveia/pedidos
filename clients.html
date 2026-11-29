@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD de Clientes - Gestão</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header glass">
+    <div class="brand-area">
+      <div class="brand-logo">💎</div>
+      <div class="brand-info">
+        <h1 id="brand-name">Sua Marca</h1>
+        <div class="live-clock" data-live-clock>Carregando...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="manage.html" class="btn btn-secondary btn-sm">Painel Gestão</a>
+      <a href="admin.html" class="btn btn-primary btn-sm">Terminal PDV</a>
+      <button class="btn btn-secondary btn-sm" data-toggle-theme>☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbs" class="breadcrumbs"></nav>
+
+    <div class="grid-2">
+      <section class="glass-elevated" style="padding:20px;">
+        <h2 id="form-client-title" class="text-accent mb-2" style="font-size:1.1rem;">Cadastrar Novo Cliente</h2>
+        <form id="form-client">
+          <input type="hidden" id="cli-id" />
+          <div class="form-group">
+            <label>Nome Completo *</label>
+            <input type="text" id="cli-nome" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Chamar por *</label>
+            <input type="text" id="cli-chamar-por" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Telefone Único *</label>
+            <input type="tel" id="cli-telefone" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Endereço *</label>
+            <input type="text" id="cli-endereco" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Referência *</label>
+            <input type="text" id="cli-referencia" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Senha (deixe em branco na edição para manter atual)</label>
+            <input type="password" id="cli-senha" class="form-control" />
+          </div>
+          <div class="flex gap-1">
+            <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+            <button type="button" id="btn-reset-client" class="btn btn-secondary">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="glass" style="padding:20px;">
+        <h2 class="mb-2" style="font-size:1.1rem;">Clientes Cadastrados</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Chamar por</th>
+                <th>Telefone</th>
+                <th>Endereço / Ref.</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/clients.js"></script>
+</body>
+</html>
